@@ -43,9 +43,10 @@ nav .links a:hover{color:var(--teal);background:var(--tint)}
   <div class="wrap">
     <a class="me" href="#top">Ezar Hanna</a>
     <div class="links">
-      <a href="#project">Project</a>
-      <a href="#coverage">Tests</a>
+      <a href="#project">Automation</a>
       <a href="#video">Video</a>
+      <a href="#work">Projects</a>
+      <a href="#data">Data</a>
       <a href="#about">About</a>
       <a href="#cv">CV</a>
     </div>
@@ -227,32 +228,80 @@ nav .links a:hover{color:var(--teal);background:var(--tint)}
 </section>
 
 <style>
+.cases{display:grid;gap:clamp(40px,6vw,80px);margin-top:40px}
+.case{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.case:nth-child(even) .shot{order:2}
+.shot{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--tealbg);color:#fff;display:grid;place-items:center;position:relative}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot .ph{text-align:center;padding:24px}
+.shot .ph b{display:block;font:clamp(30px,4vw,44px)/1.05 "Libre Caslon Text",serif}
+.shot .ph span{display:block;margin-top:10px;color:#cfe5e6;font-size:15px}
+.case h3{font-size:clamp(26px,3vw,34px)}
+.case .kind{color:var(--teal);font-weight:600;font-size:15px;margin:8px 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tags span{padding:4px 12px;border-radius:20px;background:var(--tint);font-size:14px}
+.case ul{margin:0 0 18px;padding-left:20px;color:var(--soft)}
+.case li{margin-bottom:8px;max-width:64ch}
+.case li::marker{color:var(--teal)}
+.kfig{display:flex;flex-wrap:wrap;gap:28px;margin-bottom:18px}
+.kfig b{display:block;font:34px/1 "Libre Caslon Text",serif;color:var(--teal)}
+.kfig span{font-size:14px;color:var(--soft)}
+.badge{display:inline-block;margin-left:10px;padding:3px 12px;border-radius:20px;background:var(--teal);color:var(--bg);font:600 14px Inter,sans-serif;vertical-align:middle}
+@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}.case:nth-child(even) .shot{order:0}}
+</style>
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Before automation: shipping real software</h2>
+    <p class="lead" style="margin-top:16px">Three projects from my degree and client work, each built end to end: from requirements and data design to a working product people used.</p>
+    <div class="cases" id="cases"></div>
+  </div>
+</section>
+
+<style>
+.data{background:var(--tint)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,3vw,40px);margin-top:40px}
+.dp .shot{aspect-ratio:16/10;margin-bottom:20px}
+.dp h3{font-size:24px;margin-bottom:12px}
+.dp .tags span{background:var(--bg)}
+.dp ul{margin:0;padding-left:20px;color:var(--soft)}
+.dp li{margin-bottom:8px}
+.dp li::marker{color:var(--teal)}
+</style>
+<section class="band data" id="data">
+  <div class="wrap">
+    <h2>Data and machine learning</h2>
+    <p class="lead" style="margin-top:16px">My degree specialized in AI, so I also work with data: cleaning it, modeling it and turning it into dashboards people can read.</p>
+    <div class="dgrid" id="dprojects"></div>
+  </div>
+</section>
+
+<style>
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:32px}
 .work{display:grid;gap:0}
 .item{padding:20px 0;border-top:1px solid var(--rule)}
-.item h3{font-size:22px}
-.item .meta{color:var(--teal);font-size:14px;margin:6px 0 8px}
-.item p{color:var(--soft);font-size:15.5px;margin:0}
-.badge{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:20px;background:var(--teal);color:var(--bg);font:600 13px Inter,sans-serif;vertical-align:middle}
-.side h3{font-size:22px;margin:28px 0 12px}
-.side h3:first-child{margin-top:0}
+.item h3{font-size:20px}
+.item p{color:var(--soft);font-size:15.5px;margin:6px 0 0}
+.side h3{font-size:22px;margin:0 0 12px}
+.about > div > h3{font-size:22px;margin:28px 0 12px}
+.about > div > h3:first-child{margin-top:0}
 .skills{display:grid;gap:12px}
 .skills div{display:grid;grid-template-columns:minmax(90px,130px) minmax(0,1fr);gap:12px;font-size:15px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
 .skills b{font-weight:600}
 .skills span{color:var(--soft)}
 @media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="about">
+<section class="band" id="about" style="border-top:1px solid var(--rule)">
   <div class="wrap">
-    <h2>Before automation: shipping real software</h2>
-    <p class="lead" style="margin-top:16px">I studied Computer Science with an AI specialization at the University of Haifa, built a production web app for a real client, and lead a team at work. I speak Arabic, Hebrew and English.</p>
+    <h2>About me</h2>
+    <p class="lead" style="margin-top:16px">I studied Computer Science with an AI specialization at the University of Haifa and lead a GIS data team at work, so I'm used to deadlines, priorities and checking work before it ships. I speak Arabic, Hebrew and English.</p>
     <div class="about">
-      <div class="work" id="projects"></div>
-      <div class="side">
+      <div>
         <h3>Experience</h3>
         <div class="work" id="exp"></div>
         <h3>Education</h3>
         <div class="work" id="edu"></div>
+      </div>
+      <div class="side">
         <h3>Skills</h3>
         <div class="skills" id="skills"></div>
       </div>
@@ -361,13 +410,102 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   ];
   $("probs").innerHTML = probs.map(([h, p]) => `<div class="prob"><h3>${h}</h3><p>${p}</p></div>`).join("");
 
-  const projects = [
-    ["Scout Wishes", "Full-stack web app for a client · React, TypeScript, Supabase", "An app with more than 80 features for a scout organization: three user roles, an ideas feed, a calendar, and an attendance system with reports and absence alerts. A three-language PWA, including Hebrew and Arabic, shipped through CI/CD.", "https://scout-wishes.vercel.app", ""],
-    ["Adaptive Backgammon", "Java desktop game · JavaFX, OOP, JSON", "A full game engine with three difficulty levels that adapt in real time, plus saved player profiles. I led the team through planning and delivery.", "", "1st place"],
-    ["HealthBoost", "Mobile fitness app · Flutter, Dart", "Tracks nutrition and builds personal workout plans with video guides, checked with a certified personal trainer and tested on Android.", "", ""],
+  const cases = [
+    {
+      title: "Scout Wishes", kind: "Full-stack web app for a real client", img: "scout",
+      tags: ["React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Vercel", "PWA"],
+      figs: [["80+", "features"], ["3", "user roles"], ["3", "languages, incl. Hebrew and Arabic"]],
+      points: [
+        "Launched a web app for a scout organization with an ideas feed, comments and a shared calendar, used by three user roles.",
+        "Built an attendance system with daily to yearly reports, printable reports and automatic absence alerts.",
+        "Designed the PostgreSQL schema with Row Level Security, and fixed a key constraint that was blocking historical records.",
+        "Gathered requirements directly from the client and shipped a three-language PWA through a CI/CD pipeline.",
+      ],
+      link: ["Open the live app", "https://scout-wishes.vercel.app"],
+    },
+    {
+      title: "Adaptive Backgammon", kind: "Java desktop game, team lead", img: "backgammon", award: "1st place",
+      tags: ["Java", "JavaFX", "OOP", "JSON"],
+      figs: [["3", "difficulty levels that adapt in real time"], ["1st", "place award"]],
+      points: [
+        "Built a full game engine and an interactive JavaFX interface.",
+        "Designed three difficulty levels that adjust to the player in real time.",
+        "Saved player profiles and match history as JSON.",
+        "Led the team through planning, task delegation and blockers, delivered on time and won first place.",
+      ],
+    },
+    {
+      title: "HealthBoost", kind: "Mobile fitness app for Android", img: "healthboost",
+      tags: ["Flutter", "Dart", "Android", "REST APIs"],
+      figs: [],
+      points: [
+        "Built a fitness app that tracks nutrition and creates personal workout plans with video guides.",
+        "Built the nutrition and exercise data layer on third-party APIs.",
+        "Worked with a certified personal trainer to check the plans, calculations and data.",
+        "Tested the app extensively on Android devices.",
+      ],
+    },
   ];
-  $("projects").innerHTML = projects.map(([t, m, p, url, award]) =>
-    `<div class="item"><h3>${url ? `<a href="${url}">${t}</a>` : t}${award ? `<span class="badge">${award}</span>` : ""}</h3><div class="meta">${m}</div><p>${p}</p></div>`).join("");
+  $("cases").innerHTML = cases.map(c => `
+    <article class="case">
+      <div class="shot" data-img="${c.img}"><div class="ph"><b>${c.title}</b><span>${c.kind}</span></div></div>
+      <div>
+        <h3>${c.title}${c.award ? `<span class="badge">${c.award}</span>` : ""}</h3>
+        <div class="kind">${c.kind}</div>
+        <div class="tags">${c.tags.map(t => `<span>${t}</span>`).join("")}</div>
+        ${c.figs.length ? `<div class="kfig">${c.figs.map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join("")}</div>` : ""}
+        <ul>${c.points.map(p => `<li>${p}</li>`).join("")}</ul>
+        ${c.link ? `<a class="btn" href="${c.link[1]}">${c.link[0]}</a>` : ""}
+      </div>
+    </article>`).join("");
+
+  const dprojects = [
+    {
+      title: "Machine learning pipeline", img: "ml",
+      tags: ["Python", "Scikit-learn", "EDA"],
+      points: [
+        "Built an end-to-end pipeline on real datasets: exploration, visualization and modeling.",
+        "Trained and compared Decision Tree, Random Forest and SVM models, with dimensionality reduction.",
+      ],
+    },
+    {
+      title: "Text classification and clustering", img: "nlp",
+      tags: ["Python", "NLP", "K-Means"],
+      points: [
+        "Built an information retrieval system that sorts real-world text documents into categories automatically.",
+        "Used text preprocessing, custom classifiers and K-Means clustering to improve retrieval accuracy.",
+      ],
+    },
+    {
+      title: "NBA player analytics dashboard", img: "nba",
+      tags: ["Tableau", "Excel", "Python"],
+      points: [
+        "Cleaned and prepared a large 2024/25 NBA player dataset in Python.",
+        "Designed interactive Tableau and Excel dashboards that surface player performance insights.",
+      ],
+    },
+  ];
+  $("dprojects").innerHTML = dprojects.map(d => `
+    <article class="dp">
+      <div class="shot" data-img="${d.img}"><div class="ph"><b>${d.title}</b></div></div>
+      <h3>${d.title}</h3>
+      <div class="tags">${d.tags.map(t => `<span>${t}</span>`).join("")}</div>
+      <ul>${d.points.map(p => `<li>${p}</li>`).join("")}</ul>
+    </article>`).join("");
+
+  // optional screenshots next to index.html: scout, backgammon, healthboost, ml, nlp, nba (.jpg/.png)
+  document.querySelectorAll(".shot[data-img]").forEach(box => {
+    const base = box.dataset.img, exts = ["jpg", "png", "jpeg", "webp"];
+    const next = i => {
+      if (i >= exts.length) return;
+      const im = new Image();
+      im.alt = box.querySelector("b").textContent + " screenshot";
+      im.onload = () => { box.textContent = ""; box.appendChild(im); };
+      im.onerror = () => next(i + 1);
+      im.src = `${base}.${exts[i]}`;
+    };
+    next(0);
+  });
 
   $("exp").innerHTML = [
     ["Team lead, GIS company", "I assign and prioritize the data team's tasks and review the work before delivery."],
@@ -375,15 +513,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   ].map(([t, p]) => `<div class="item"><h3 style="font-size:19px">${t}</h3><p style="margin-top:6px">${p}</p></div>`).join("");
 
   $("edu").innerHTML = [
-    ["B.Sc. Computer Science, Information Systems (AI)", "University of Haifa, 2022–2025"],
+    ["B.Sc. Computer Science, Information Systems (AI)", "University of Haifa, 2022–2025. Coursework: databases, big data, business intelligence, data visualization, machine learning, AI, data structures and algorithms."],
     ["Python Automation course", "Selenium, pytest, POM, Allure, CI. This project is the final project."],
   ].map(([t, p]) => `<div class="item"><h3 style="font-size:19px">${t}</h3><p style="margin-top:6px">${p}</p></div>`).join("");
 
   $("skills").innerHTML = [
     ["Automation", "Selenium, pytest, POM, DDT, Allure, GitHub Actions"],
     ["Languages", "Python, Java, JavaScript, TypeScript, SQL, C"],
-    ["Web & mobile", "React, Tailwind CSS, Flutter, JavaFX, PWA"],
-    ["Data", "PostgreSQL, Supabase, Firebase, MongoDB, Power BI"],
+    ["ML & NLP", "Scikit-learn, classification, regression, K-Means, Random Forest, SVM, NLP"],
+    ["Data & BI", "EDA, data cleaning, statistics, Tableau, Power BI, Excel dashboards"],
+    ["Databases", "PostgreSQL, Supabase, MongoDB, Firebase, ERD data modeling, JSON/XML"],
+    ["Web & mobile", "React, Tailwind CSS, Flutter, JavaFX, PWA, REST APIs"],
     ["Practices", "Git, CI/CD, OOP, Agile, UML"],
   ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
 
